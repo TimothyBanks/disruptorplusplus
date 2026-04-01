@@ -8,14 +8,13 @@
 namespace disruptor::topology {
 
 /// Base descriptor shared by all topology nodes.
-struct node_descriptor
-{
-    /// Stable node handle assigned by the topology blueprint.
-    node_handle handle {};
-    /// Human-readable node name.
-    std::string name {};
-    /// Thread placement hints associated with the node.
-    runtime::thread_policy thread {};
+struct node_descriptor {
+  /// Stable node handle assigned by the topology blueprint.
+  node_handle handle{};
+  /// Human-readable node name.
+  std::string name{};
+  /// Thread placement hints associated with the node.
+  runtime::thread_policy thread{};
 };
 
-} // namespace disruptor::topology
+}  // namespace disruptor::topology

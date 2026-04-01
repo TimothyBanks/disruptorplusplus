@@ -6,6 +6,6 @@ namespace {
 
 [[maybe_unused]] constexpr auto scaffold_translation_unit = true;
 
-} // namespace
+}  // namespace
 
-} // namespace disruptor
+}  // namespace disruptor

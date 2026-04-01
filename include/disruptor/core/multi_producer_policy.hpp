@@ -5,10 +5,9 @@
 namespace disruptor::core {
 
 /// Policy tag selecting the multi-producer sequencing path.
-struct multi_producer_policy
-{
-    /// Advertises the producer mode associated with this policy.
-    static constexpr producer_mode mode = producer_mode::multi;
+struct multi_producer_policy {
+  /// Advertises the producer mode associated with this policy.
+  static constexpr producer_mode mode = producer_mode::multi;
 };
 
-} // namespace disruptor::core
+}  // namespace disruptor::core
