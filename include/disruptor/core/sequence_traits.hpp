@@ -6,7 +6,8 @@
 namespace disruptor::core {
 
 /// Defines the atomic storage and ordering model used by sequence counters.
-struct default_sequence_traits {
+struct default_sequence_traits
+{
   /// Integral type used to represent published positions.
   using value_type = std::int64_t;
 
@@ -18,7 +19,7 @@ struct default_sequence_traits {
   static constexpr std::memory_order store_order = std::memory_order_release;
   /// Default memory order for read-modify-write sequence operations.
   static constexpr std::memory_order read_modify_write_order =
-      std::memory_order_acq_rel;
+    std::memory_order_acq_rel;
 };
 
-}  // namespace disruptor::core
+} // namespace disruptor::core

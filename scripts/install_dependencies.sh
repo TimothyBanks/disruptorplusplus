@@ -100,14 +100,13 @@ cmake_configure_build_install googletest googletest/build \
 # ------------------------------------------------------------------------------
 # llvm/clang
 # Note: Your original snippet didn’t set an install prefix; this script installs
-#       LLVM into INSTALL_PREFIX for consistency.
+#       LLVM globally.  This might require sudo access
 # ------------------------------------------------------------------------------
-log "LLVM/Clang llvmorg-21.1.8"
-git_clone_if_missing llvm-project --depth 1 --branch llvmorg-21.1.8 https://github.com/llvm/llvm-project.git
+log "LLVM/Clang llvmorg-22.1.0"
+git_clone_if_missing llvm-project --depth 1 --branch llvmorg-22.1.0 https://github.com/llvm/llvm-project.git
 pushd llvm-project >/dev/null
 git submodule update --init --recursive
 cmake -S llvm -B llvm/build \
-  -DCMAKE_INSTALL_PREFIX="$INSTALL_PREFIX" \
   -DCMAKE_BUILD_TYPE=Release \
   -DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra;lldb;lld" \
   -DLLVM_ENABLE_RUNTIMES="compiler-rt;libcxx;libcxxabi;libunwind" \
@@ -128,8 +127,10 @@ cmake_configure_build_install spdlog spdlog/build \
 # numactl / libnuma (Autotools)
 # ------------------------------------------------------------------------------
 log "numactl v2.0.19"
+apt update && sudo apt install git build-essential autoconf automake libtool
 git_clone_if_missing numactl --depth 1 --branch v2.0.19 https://github.com/numactl/numactl.git
 pushd numactl >/dev/null
+autoreconf -i -f
 ./configure --prefix="$INSTALL_PREFIX"
 make -j"$JOBS"
 make install

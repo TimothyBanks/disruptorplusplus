@@ -4,10 +4,11 @@
 
 namespace disruptor::core {
 
-class alert_exception : public std::runtime_error {
- public:
-  /// Reports that a barrier wait was interrupted by an explicit alert.
-  alert_exception() : std::runtime_error("sequence barrier alerted") {}
+/// Reports that a barrier wait was interrupted by an explicit alert.
+class alert_exception : public std::runtime_error
+{
+public:
+  alert_exception();
 };
 
-}  // namespace disruptor::core
+} // namespace disruptor::core

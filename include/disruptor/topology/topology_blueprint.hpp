@@ -1,22 +1,22 @@
 #pragma once
 
-#include "disruptor/runtime/thread_policy.hpp"
-#include "disruptor/topology/consumer_descriptor.hpp"
-#include "disruptor/topology/dependency_edge.hpp"
-#include "disruptor/topology/node_descriptor.hpp"
-#include "disruptor/topology/node_handle.hpp"
-#include "disruptor/topology/producer_descriptor.hpp"
-
+#include <disruptor/runtime/thread_policy.hpp>
+#include <disruptor/topology/consumer_descriptor.hpp>
+#include <disruptor/topology/dependency_edge.hpp>
+#include <disruptor/topology/node_descriptor.hpp>
+#include <disruptor/topology/node_handle.hpp>
+#include <disruptor/topology/producer_descriptor.hpp>
 #include <string>
 #include <vector>
 
 namespace disruptor::topology {
 
-class topology_blueprint {
- public:
-  /// Creates an empty topology blueprint that can be incrementally wired before
-  /// runtime construction.
-  topology_blueprint() = default;
+class topology_blueprint
+{
+public:
+  /// Creates an empty topology blueprint that can be incrementally wired
+  /// before runtime construction.
+  topology_blueprint();
 
   /// Registers a producer node that can publish into the topology's shared
   /// event stream.
@@ -27,13 +27,13 @@ class topology_blueprint {
   [[nodiscard]] auto add_consumer(std::string name,
                                   std::string handler_type_name = {},
                                   runtime::thread_policy thread = {})
-      -> node_handle;
+    -> node_handle;
 
   /// Adds a stage node using consumer semantics when only a stage name and
   /// thread policy are relevant.
   [[nodiscard]] auto add_stage(std::string name,
                                runtime::thread_policy thread = {})
-      -> node_handle;
+    -> node_handle;
 
   /// Declares that the downstream node may only observe an event after the
   /// upstream node has processed it.
@@ -58,22 +58,22 @@ class topology_blueprint {
   [[nodiscard]] auto empty() const noexcept -> bool;
   /// Returns the consumer stages tracked by the blueprint.
   [[nodiscard]] auto stages() const noexcept
-      -> const std::vector<consumer_descriptor>&;
+    -> const std::vector<consumer_descriptor>&;
   /// Returns the producer nodes tracked by the blueprint.
   [[nodiscard]] auto producers() const noexcept
-      -> const std::vector<producer_descriptor>&;
+    -> const std::vector<producer_descriptor>&;
   /// Returns the consumer nodes tracked by the blueprint.
   [[nodiscard]] auto consumers() const noexcept
-      -> const std::vector<consumer_descriptor>&;
+    -> const std::vector<consumer_descriptor>&;
   /// Returns the dependency edges that define ordering between nodes.
   [[nodiscard]] auto dependencies() const noexcept
-      -> const std::vector<dependency_edge>&;
+    -> const std::vector<dependency_edge>&;
 
- private:
-  std::vector<node_descriptor> nodes_{};
-  std::vector<producer_descriptor> producers_{};
-  std::vector<consumer_descriptor> consumers_{};
-  std::vector<dependency_edge> dependencies_{};
+private:
+  std::vector<node_descriptor> nodes_;
+  std::vector<producer_descriptor> producers_;
+  std::vector<consumer_descriptor> consumers_;
+  std::vector<dependency_edge> dependencies_;
 };
 
-}  // namespace disruptor::topology
+} // namespace disruptor::topology

@@ -5,23 +5,24 @@
 
 namespace disruptor {
 
-enum class event_processor_state {
+enum class event_processor_state : uint8_t
+{
   /// The processor has been constructed but is not actively consuming events.
-  idle,
+  idle = 0,
   /// The processor is currently waiting for or dispatching events.
-  running,
+  running = 1,
   /// The processor has been asked to stop and should no longer consume events.
-  halted
+  halted = 2
 };
 
 /// Matches processor types that expose the minimal run, halt, and status
 /// surface used by the runtime facade.
-template <typename Processor>
+template<typename Processor>
 concept event_processor =
-    requires(Processor& processor, std::stop_token stop_token) {
-      { processor.run(stop_token) } -> std::same_as<void>;
-      { processor.halt() } -> std::same_as<void>;
-      { processor.is_running() } -> std::convertible_to<bool>;
-    };
+  requires(Processor& processor, std::stop_token stop_token) {
+    { processor.run(stop_token) } -> std::same_as<void>;
+    { processor.halt() } -> std::same_as<void>;
+    { processor.is_running() } -> std::convertible_to<bool>;
+  };
 
-}  // namespace disruptor
+} // namespace disruptor

@@ -20,6 +20,6 @@ if [[ ${#FILES[@]} -eq 0 ]]; then
   exit 0
 fi
 
-clang-format --style=Chromium -i "${FILES[@]}"
+clang-format --style=Mozilla -i "${FILES[@]}"
 
-echo "Formatted ${#FILES[@]} files with clang-format --style=Chromium"
+echo "Formatted ${#FILES[@]} files with clang-format --style=Mozilla"

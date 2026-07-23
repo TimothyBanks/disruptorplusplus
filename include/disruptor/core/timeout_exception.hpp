@@ -4,11 +4,12 @@
 
 namespace disruptor::core {
 
-class timeout_exception : public std::runtime_error {
- public:
-  /// Reports that a wait strategy timed out before the requested sequence
-  /// became available.
-  timeout_exception() : std::runtime_error("sequence barrier wait timed out") {}
+/// Reports that a wait strategy timed out before the requested sequence
+/// became available.
+class timeout_exception : public std::runtime_error
+{
+public:
+  timeout_exception();
 };
 
-}  // namespace disruptor::core
+} // namespace disruptor::core

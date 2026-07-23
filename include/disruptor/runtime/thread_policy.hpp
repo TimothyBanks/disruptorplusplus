@@ -1,16 +1,18 @@
 #pragma once
 
+#include <cstdint>
 #include <optional>
 #include <string>
 
 namespace disruptor::runtime {
 
-struct thread_policy {
-  std::optional<unsigned> cpu_affinity{};
-  std::optional<unsigned> numa_node{};
-  std::optional<int> scheduling_priority{};
-  std::string name{};
-  bool best_effort = true;
+struct thread_policy
+{
+  std::optional<uint32_t> cpu_affinity;
+  std::optional<uint32_t> numa_node;
+  std::optional<int32_t> scheduling_priority;
+  std::string name;
+  bool best_effort{ true };
 
   /// Returns true when a CPU affinity target has been requested.
   [[nodiscard]] auto requests_affinity() const noexcept -> bool;
@@ -20,4 +22,4 @@ struct thread_policy {
   [[nodiscard]] auto requests_priority() const noexcept -> bool;
 };
 
-}  // namespace disruptor::runtime
+} // namespace disruptor::runtime

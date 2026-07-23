@@ -4,13 +4,12 @@
 
 namespace disruptor::core {
 
-class insufficient_capacity : public std::runtime_error {
- public:
-  /// Reports that a non-blocking claim could not reserve enough contiguous ring
-  /// capacity.
-  insufficient_capacity()
-      : std::runtime_error(
-            "insufficient capacity available in the ring buffer") {}
+/// Reports that a non-blocking claim could not reserve enough contiguous
+/// ring capacity.
+class insufficient_capacity : public std::runtime_error
+{
+public:
+  insufficient_capacity();
 };
 
-}  // namespace disruptor::core
+} // namespace disruptor::core

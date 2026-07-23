@@ -1,0 +1,5 @@
+---
+BasedOnStyle: Mozilla
+# You can add custom overrides below if needed, for example:
+# IndentWidth: 4
+...
